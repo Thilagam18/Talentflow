@@ -1,8 +1,8 @@
 # TalentFlow AI — Workforce Skill Demand and Employment Trend Intelligence
 
-**Version:** `1.0.0` · **Type:** B.Tech Artificial Intelligence & Data Science Mini Project · **Platform:** Python + Streamlit + SQLite + Scikit-learn + ReportLab
+**Version:** `1.1.0` · **Type:** B.Tech Artificial Intelligence & Data Science Mini Project · **Platform:** Python + Streamlit + SQLite + Scikit-learn + ReportLab
 
-An evidence-based global workforce intelligence platform that ingests verified public job-posting and occupation-taxonomy datasets, discovers skill and compensation patterns, evaluates machine-learning models without leakage, explains career transitions, and exports audit-ready PDF briefings.
+An evidence-based global workforce intelligence platform with **secure `scrypt` authentication (Sign In / Create Account / Guest Mode)**, polished SaaS light-theme UI/UX, verified public job-posting and occupation-taxonomy datasets, leakage-free ML evaluation, explainable career recommendations, and downloadable PDF briefings.
 
 ---
 

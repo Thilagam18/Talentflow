@@ -6,17 +6,25 @@ import pandas as pd
 import streamlit as st
 
 from src.analytics import chart_builder, workforce_analytics
+from src.auth.auth_ui import get_current_user
 from src.ui.components import render_empty_state, render_kpi_row, render_page_header
 from src.ui.data_service import apply_job_filters, load_jobs
+
+_user = get_current_user()
+_greeting = (
+    f"Welcome back, {_user['full_name']} · "
+    if isinstance(_user, dict) and _user.get("full_name") and not _user.get("is_guest")
+    else ""
+)
 
 render_page_header(
     eyebrow="Module 01 · Intelligence",
     title="Workforce Overview",
     subtitle=(
-        "Explore verified job postings across companies, geographies, roles, "
-        "employment types, and work arrangements from SQLite."
+        f"{_greeting}Explore verified job postings across companies, geographies, roles, "
+        "employment types, and work arrangements."
     ),
-    status_label="SQLite Live",
+    status_label="Live Data",
     status_variant="ready",
 )
 

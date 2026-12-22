@@ -17,7 +17,7 @@ from typing import Dict, Tuple
 # ---------------------------------------------------------------------------
 APP_NAME: str = "TalentFlow AI"
 APP_TAGLINE: str = "Workforce Skill Demand and Employment Trend Intelligence"
-APP_VERSION: str = "1.0.0"
+APP_VERSION: str = "1.1.0"
 APP_DESCRIPTION: str = (
     "Evidence-based global workforce intelligence platform for analyzing job "
     "postings, skill demand, salary patterns, skill gaps, career pathways, "

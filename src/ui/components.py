@@ -11,11 +11,14 @@ import config
 
 
 def render_sidebar_branding() -> None:
-    """Render minimal brand header inside the sidebar."""
+    """Render minimal brand header with gradient mark inside the sidebar."""
     st.sidebar.markdown(
         f"""
         <div class="tf-brand">
-            <p class="tf-brand-title">{escape(config.APP_NAME)}</p>
+            <div class="tf-brand-row">
+                <span class="tf-brand-mark">TF</span>
+                <p class="tf-brand-title">{escape(config.APP_NAME)}</p>
+            </div>
             <p class="tf-brand-sub">{escape(config.APP_TAGLINE)}</p>
         </div>
         """,

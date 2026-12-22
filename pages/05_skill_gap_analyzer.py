@@ -112,6 +112,26 @@ st.session_state["user_profile"] = profile
 st.session_state["target_role"] = target_role
 st.session_state["benchmark_source"] = source_mode
 
+# Optional account persistence for registered signed-in users
+_cur_user = st.session_state.get("auth_user")
+if isinstance(_cur_user, dict) and not _cur_user.get("is_guest") and _cur_user.get("user_id") is not None:
+    if st.button("Save Skill Profile to My Account", type="secondary"):
+        from src.auth.auth_ui import get_auth_manager
+
+        saved_ok = get_auth_manager().save_user_preferences(
+            int(_cur_user["user_id"]),
+            skills=profile.all_skill_names,
+            target_role=target_role,
+            experience_lvl=profile.experience_level,
+        )
+        if saved_ok:
+            _cur_user["saved_skills"] = profile.all_skill_names
+            _cur_user["target_role"] = target_role
+            _cur_user["experience_lvl"] = profile.experience_level
+            st.success("Profile saved to your account and will reload on your next sign-in.")
+        else:
+            st.error("Could not save profile preferences right now.")
+
 if not profile.all_skill_names:
     render_empty_state(
         "Enter at Least One Skill",
