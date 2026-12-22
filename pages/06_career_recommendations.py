@@ -12,6 +12,7 @@ from src.recommendations import (
 )
 from src.ui.components import render_empty_state, render_kpi_row, render_page_header
 from src.ui.data_service import (
+    PLOTLY_CONFIG,
     get_cached_recognized_skills,
     get_cached_role_profiles,
     load_skills,
@@ -99,6 +100,7 @@ st.caption(
 st.plotly_chart(
     recommendation_explainer.plot_career_compatibility(recs_df),
     width="stretch",
+    config=PLOTLY_CONFIG,
 )
 
 st.subheader("Why These Roles Were Recommended")
@@ -129,6 +131,7 @@ else:
     st.plotly_chart(
         recommendation_explainer.plot_learning_roadmap(roadmap_df),
         width="stretch",
+    config=PLOTLY_CONFIG,
     )
     tiers = learning_priority.summarize_roadmap_tiers(roadmap_df)
     tc1, tc2, tc3 = st.columns(3, gap="medium")

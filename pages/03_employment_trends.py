@@ -9,8 +9,10 @@ from src.analytics import chart_builder, employment_analytics
 from src.models import demand_forecasting, model_evaluation
 from src.ui.components import render_empty_state, render_kpi_row, render_page_header
 from src.ui.data_service import (
+    PLOTLY_CONFIG,
+    get_cached_trend_comparison,
+    get_cached_trend_feasibility,
     load_clustering_model_bundle,
-    load_job_skills,
     load_jobs,
     load_json_report,
     load_monthly_demand,
@@ -31,13 +33,10 @@ jobs_df = load_jobs()
 monthly_df = load_monthly_demand()
 
 if jobs_df.empty or monthly_df.empty:
-    render_empty_state(
-        "Trend Data Unavailable",
-        "Could not load `jobs` / `monthly_demand` from SQLite.",
-    )
+    render_empty_state("Trend Data Unavailable", "Could not load `jobs` / `monthly_demand`.")
     st.stop()
 
-feas = employment_analytics.assess_trend_feasibility(monthly_df, jobs_df)
+feas = get_cached_trend_feasibility()
 render_kpi_row(
     (
         ("Forecast Eligible", "No (Gated)", "Snapshot / survivorship bias"),
@@ -50,8 +49,7 @@ st.warning(
     "**Why future employment forecasts are disabled:** Neither acquired dataset represents "
     "unbiased longitudinal hiring history. `multi_ats_job_postings` is a June 2026 snapshot "
     "(`~81.5%` missing dates), while `headcountlabs_subset` contains only active/surviving listings "
-    "captured in Sep–Oct 2026 (earlier `posted_at` months show severe survivorship bias). "
-    "Generating synthetic predictions would be misleading."
+    "captured in Sep–Oct 2026 (earlier `posted_at` months show severe survivorship bias)."
 )
 
 tab_vol, tab_slices, tab_clusters = st.tabs(
@@ -84,13 +82,15 @@ with tab_vol:
             y_title="Observed Postings",
         ),
         width="stretch",
+        config=PLOTLY_CONFIG,
     )
 
-    series = demand_forecasting.build_monthly_series(jobs_df, source_key=src_pick)
-    gate_res = demand_forecasting.run_demand_forecast(
-        series, monthly_eligibility_df=monthly_df, source_key=src_pick
+    src_feas = feas["sources"].get(src_pick, {})
+    st.markdown(
+        f"**Forecasting Pipeline Status:** `blocked_insufficient_history` — "
+        f"dominant month `{src_feas.get('dominant_month')}` ({src_feas.get('dominant_month_share_pct')}%), "
+        f"missing dates `{src_feas.get('missing_date_pct')}%`."
     )
-    st.markdown(f"**Forecasting Pipeline Status:** `{gate_res['status']}` — {gate_res['feasibility']['reason']}")
     with st.expander("Recent Month-over-Month Diagnostic Deltas (Not Employment Growth)"):
         deltas = employment_analytics.period_change_diagnostics(monthly_df, source_key=src_pick, window_months=8)
         st.dataframe(deltas, width="stretch", hide_index=True)
@@ -102,14 +102,7 @@ with tab_slices:
         horizontal=True,
         format_func=lambda x: "Top Countries" if x == "country" else "Top Job Roles",
     )
-    comp_df = employment_analytics.compare_posting_volume_by_dimension(
-        jobs_df,
-        dimension=dim_pick,
-        source_key="headcountlabs_subset",
-        top_n=5,
-        start_month="2025-07",
-        end_month="2026-10",
-    )
+    comp_df = get_cached_trend_comparison(dim_pick)
     st.plotly_chart(
         chart_builder.build_line_chart(
             comp_df,
@@ -120,13 +113,7 @@ with tab_slices:
             subtitle="Survivorship-biased active-listing dates — descriptive only, NOT hiring growth",
         ),
         width="stretch",
-    )
-
-    # Skill-level forecast check demo
-    skill_query = st.text_input("Check forecasting feasibility for a skill", value="Python")
-    st.caption(
-        f"Skill-level forecasting for **{skill_query}** is also gated until longitudinal "
-        "monthly snapshots are collected (NextGig-Rocks holds ~90% of dated skill postings in `2026-06`)."
+        config=PLOTLY_CONFIG,
     )
 
 with tab_clusters:
@@ -157,6 +144,7 @@ with tab_clusters:
                     subtitle="Higher silhouette indicates tighter, better-separated clusters",
                 ),
                 width="stretch",
+                config=PLOTLY_CONFIG,
             )
         with col_p:
             profiles_df = pd.DataFrame(clus_info.get("cluster_profiles", []))
@@ -169,15 +157,17 @@ with tab_clusters:
                     value_label="Postings",
                 ),
                 width="stretch",
+                config=PLOTLY_CONFIG,
             )
 
         st.markdown("**Discovered Role Clusters (Derived From Actual Titles & Skills)**")
         st.dataframe(profiles_df, width="stretch", hide_index=True)
 
-        # Interactive live cluster classifier
         with st.expander("Try Live Cluster Assignment", expanded=False):
-            test_text = st.text_input("Enter job title & skills", value="Data Engineer Python SQL Airflow AWS")
-            if test_text.strip():
+            with st.form("cluster_predict_form"):
+                test_text = st.text_input("Job title & skills", value="Data Engineer Python SQL Airflow AWS")
+                go_clus = st.form_submit_button("Assign Cluster", type="primary")
+            if go_clus and test_text.strip():
                 vec = clus_bundle["text_pipeline"].transform([test_text])
                 cid = int(clus_bundle["kmeans"].predict(vec)[0])
                 lbl = clus_bundle["cluster_labels"].get(cid, f"Cluster {cid}")

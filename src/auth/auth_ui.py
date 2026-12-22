@@ -68,7 +68,7 @@ def render_login_screen() -> None:
     # Extra spacing for balanced vertical centering
     st.markdown("<div style='height: 1.5rem;'></div>", unsafe_allow_html=True)
 
-    col_hero, col_spacer, col_card = st.columns([1.22, 0.1, 0.95], gap="medium")
+    col_hero, col_card = st.columns([1.22, 0.96], gap="large")
 
     with col_hero:
         st.markdown(

@@ -1,6 +1,4 @@
-/* TalentFlow AI — Premium SaaS Light Design System (v1.1.0) */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* TalentFlow AI — Smooth Zero-FOUT SaaS Light Design System (v1.1.1) */
 
 :root {
     --tf-primary: #0F172A;
@@ -33,6 +31,16 @@ html, body, [class*="css"] {
 .stApp {
     background-color: var(--tf-bg);
     color: var(--tf-text);
+    overflow-x: hidden;
+}
+
+/* Prevent jarring layout opacity fade during fast cached reruns */
+[data-testid="stAppViewContainer"] * {
+    transition-duration: 0.1s;
+}
+
+.stApp [data-stale="true"] {
+    opacity: 1 !important;
 }
 
 .block-container {

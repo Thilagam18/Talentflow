@@ -1,17 +1,21 @@
-"""Module 2: Skill Intelligence — demand rankings, matrices, co-occurrence & O*NET."""
+"""Module 2: Skill Intelligence — cached, fast demand, heatmaps & co-occurrence."""
 
 from __future__ import annotations
 
 import streamlit as st
 
-from src.analytics import chart_builder, skill_analytics
+from src.analytics import chart_builder
 from src.ui.components import render_empty_state, render_kpi_row, render_page_header
 from src.ui.data_service import (
+    PLOTLY_CONFIG,
     get_cached_cooccurrence,
+    get_cached_country_skills,
+    get_cached_emerging_feasibility,
+    get_cached_onet_summary,
+    get_cached_skill_heatmaps,
+    get_cached_top_skills,
     load_job_skills,
     load_jobs,
-    load_occupation_skills,
-    load_occupations,
     load_skills,
 )
 
@@ -22,20 +26,18 @@ render_page_header(
         "Skill demand rankings, technical vs. non-technical breakdowns, role/country "
         "heatmaps, co-occurrence pairs, and O*NET 31.1 technology benchmarks."
     ),
-    status_label="SQLite Live",
+    status_label="Live Data",
     status_variant="ready",
 )
 
 jobs_df = load_jobs()
 skills_df = load_skills()
 job_skills_df = load_job_skills()
-occupations_df = load_occupations()
-occ_skills_df = load_occupation_skills()
 
 if skills_df.empty or job_skills_df.empty:
     render_empty_state(
         "Skill Data Unavailable",
-        "Could not load `skills` / `job_skills` from `data/talentflow.db`. Run `python prepare_dataset.py`.",
+        "Could not load `skills` / `job_skills`. Run `python prepare_dataset.py` or configure cloud data URL.",
     )
     st.stop()
 
@@ -52,9 +54,8 @@ render_kpi_row(
     )
 )
 st.info(
-    "Note: Skill extraction uses `multi_ats_job_postings` (`skills_required` populated). "
-    "The public `headcountlabs_subset` Parquet file does not include skill or description text, "
-    "so share percentages use skill-annotated postings as the denominator."
+    "Skill share percentages use `multi_ats_job_postings` skill-annotated postings as the "
+    "denominator because HeadcountLabs public Parquet excludes skill/description text."
 )
 
 tab_demand, tab_matrix, tab_co, tab_onet, tab_emerging = st.tabs(
@@ -71,7 +72,7 @@ with tab_demand:
     top_n = st.slider("Number of skills to display", min_value=10, max_value=30, value=20, step=5)
     c_all, c_split = st.columns([1.2, 1], gap="medium")
     with c_all:
-        top_all = skill_analytics.top_demanded_skills(skills_df, job_skills_df, jobs_df, top_n=top_n)
+        top_all = get_cached_top_skills(top_n=top_n, skill_type=None)
         st.plotly_chart(
             chart_builder.build_horizontal_ranking_chart(
                 top_all,
@@ -82,6 +83,7 @@ with tab_demand:
                 value_label="Posting Mentions",
             ),
             width="stretch",
+            config=PLOTLY_CONFIG,
         )
     with c_split:
         skill_mode = st.radio(
@@ -90,9 +92,7 @@ with tab_demand:
             horizontal=True,
             format_func=lambda x: "Technical Skills" if x == "technical" else "Non-Technical / Soft Skills",
         )
-        typed_df = skill_analytics.top_demanded_skills(
-            skills_df, job_skills_df, jobs_df, top_n=15, skill_type=skill_mode
-        )
+        typed_df = get_cached_top_skills(top_n=15, skill_type=skill_mode)
         st.plotly_chart(
             chart_builder.build_horizontal_ranking_chart(
                 typed_df,
@@ -104,11 +104,12 @@ with tab_demand:
                 color_hex="#0D9488" if skill_mode == "technical" else "#475569",
             ),
             width="stretch",
+            config=PLOTLY_CONFIG,
         )
     st.dataframe(top_all, width="stretch", hide_index=True)
 
 with tab_matrix:
-    r_mat = skill_analytics.skills_by_job_role(jobs_df, job_skills_df, skills_df, top_roles=10, top_skills=15)
+    r_mat, c_mat = get_cached_skill_heatmaps()
     st.plotly_chart(
         chart_builder.build_heatmap(
             r_mat,
@@ -118,6 +119,7 @@ with tab_matrix:
             y_title="Normalized Job Role",
         ),
         width="stretch",
+        config=PLOTLY_CONFIG,
     )
 
     iso_countries = sorted(
@@ -131,7 +133,6 @@ with tab_matrix:
     )
     selected_c = st.selectbox("Inspect single country (or All for heatmap)", ["All Countries (Heatmap)"] + iso_countries)
     if selected_c == "All Countries (Heatmap)":
-        c_mat = skill_analytics.skills_by_country(jobs_df, job_skills_df, skills_df, top_countries=10, top_skills=15)
         st.plotly_chart(
             chart_builder.build_heatmap(
                 c_mat,
@@ -141,9 +142,10 @@ with tab_matrix:
                 y_title="Country",
             ),
             width="stretch",
+            config=PLOTLY_CONFIG,
         )
     else:
-        c_df = skill_analytics.skills_by_country(jobs_df, job_skills_df, skills_df, country=selected_c, top_skills=15)
+        c_df = get_cached_country_skills(country=selected_c, top_skills=15)
         st.plotly_chart(
             chart_builder.build_horizontal_ranking_chart(
                 c_df,
@@ -153,6 +155,7 @@ with tab_matrix:
                 value_label="Posting Mentions",
             ),
             width="stretch",
+            config=PLOTLY_CONFIG,
         )
 
 with tab_co:
@@ -161,14 +164,15 @@ with tab_co:
         chart_builder.build_cooccurrence_chart(
             pairs_df,
             title="Top Co-Occurring Skill Pairs",
-            subtitle="Pairs appearing together inside the same job posting (top 25 skill pool)",
+            subtitle="Pairs appearing together inside the same job posting (sparse matrix exact count)",
         ),
         width="stretch",
+        config=PLOTLY_CONFIG,
     )
     st.dataframe(pairs_df, width="stretch", hide_index=True)
 
 with tab_onet:
-    occ_dist = skill_analytics.occupation_skill_distribution(occupations_df, occ_skills_df, top_n=15)
+    occ_dist = get_cached_onet_summary(top_n=15)
     col_a, col_b = st.columns(2, gap="medium")
     with col_a:
         st.plotly_chart(
@@ -182,6 +186,7 @@ with tab_onet:
                 color_hex="#0D9488",
             ),
             width="stretch",
+            config=PLOTLY_CONFIG,
         )
     with col_b:
         st.markdown("**O*NET Competency Category Summary**")
@@ -190,7 +195,7 @@ with tab_onet:
         st.dataframe(occ_dist["top_occupations"].head(10), width="stretch", hide_index=True)
 
 with tab_emerging:
-    feas = skill_analytics.check_emerging_skills_feasibility(jobs_df, job_skills_df)
+    feas = get_cached_emerging_feasibility()
     st.warning(
         f"**Emerging-skill growth analysis is gated (`feasible = {feas['feasible']}`).**\n\n"
         f"{feas['reason']}"

@@ -8,6 +8,7 @@ import streamlit as st
 from src.recommendations import recommendation_explainer, skill_gap
 from src.ui.components import render_empty_state, render_kpi_row, render_page_header
 from src.ui.data_service import (
+    PLOTLY_CONFIG,
     get_cached_onet_profiles,
     get_cached_recognized_skills,
     get_cached_role_profiles,
@@ -175,11 +176,13 @@ with col_g:
             gap["resolved_role"],
         ),
         width="stretch",
+        config=PLOTLY_CONFIG,
     )
 with col_b:
     st.plotly_chart(
         recommendation_explainer.plot_matched_vs_missing_skills(gap),
         width="stretch",
+        config=PLOTLY_CONFIG,
     )
 
 t_match, t_miss, t_cmp = st.tabs(["Matched Skills", "Missing Skills", "Multi-Role Comparison"])
@@ -200,6 +203,7 @@ with t_cmp:
         st.plotly_chart(
             recommendation_explainer.plot_role_gap_comparison(cmp_df),
             width="stretch",
+        config=PLOTLY_CONFIG,
         )
         st.dataframe(cmp_df, width="stretch", hide_index=True)
     else:

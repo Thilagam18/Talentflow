@@ -1,10 +1,17 @@
-"""Page configuration and stylesheet injection helpers."""
+"""Page configuration and cached single-source stylesheet injection."""
 
 from __future__ import annotations
 
 import streamlit as st
 
 import config
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _load_css_text(path_str: str, mtime_ns: int) -> str:
+    """Read stylesheet once per file revision to avoid repeated disk I/O."""
+    _ = mtime_ns
+    return config.STYLES_PATH.read_text(encoding="utf-8")
 
 
 def configure_page(page_title: str | None = None, page_icon: str = ":material/analytics:") -> None:
@@ -19,8 +26,9 @@ def configure_page(page_title: str | None = None, page_icon: str = ":material/an
 
 
 def apply_global_styles() -> None:
-    """Load and inject the single-source SaaS CSS stylesheet."""
+    """Inject the cached SaaS CSS stylesheet with zero blocking font imports."""
     if not config.STYLES_PATH.exists():
         return
-    css = config.STYLES_PATH.read_text(encoding="utf-8")
-    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    mtime_ns = config.STYLES_PATH.stat().st_mtime_ns
+    css = _load_css_text(str(config.STYLES_PATH), mtime_ns)
+    st.html(f"<style>{css}</style>")

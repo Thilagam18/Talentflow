@@ -1,20 +1,20 @@
-"""Module 4: Salary Intelligence & Validated USD Salary Estimator."""
+"""Module 4: Salary Intelligence & Validated USD Salary Estimator (cached)."""
 
 from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
 
-from src.analytics import chart_builder, salary_analytics
+from src.analytics import chart_builder
 from src.models import model_evaluation
 from src.ui.components import render_empty_state, render_kpi_row, render_page_header
 from src.ui.data_service import (
-    load_job_skills,
-    load_jobs,
+    PLOTLY_CONFIG,
+    get_cached_salary_coverage,
+    get_cached_salary_view,
     load_json_report,
     load_salary_model_bundle,
     load_salary_records,
-    load_skills,
 )
 
 render_page_header(
@@ -24,20 +24,15 @@ render_page_header(
         "Single-currency annualized compensation distributions, role/country/skill "
         "comparisons, validation exclusions, and ML-backed USD salary estimation."
     ),
-    status_label="SQLite + ML Live",
+    status_label="Live Data + ML",
     status_variant="ready",
 )
 
-jobs_df = load_jobs()
-salary_df = load_salary_records()
-skills_df = load_skills()
-job_skills_df = load_job_skills()
-
-if salary_df.empty:
-    render_empty_state("Salary Data Unavailable", "Could not load `salary_records` from SQLite.")
+if load_salary_records().empty:
+    render_empty_state("Salary Data Unavailable", "Could not load `salary_records`.")
     st.stop()
 
-cov = salary_analytics.salary_coverage_summary(jobs_df, salary_df)
+cov = get_cached_salary_coverage()
 currencies = list(cov["valid_by_currency"].keys()) or ["USD"]
 
 c_cur, c_n = st.columns([1.2, 1])
@@ -49,7 +44,15 @@ currency = c_cur.selectbox(
 )
 min_n = c_n.slider("Minimum Sample Size (n)", min_value=10, max_value=100, value=30, step=10)
 
-cohort_df, dist_meta = salary_analytics.salary_distribution(salary_df, currency=currency, apply_outlier_bounds=True)
+tab_dist, tab_roles, tab_geo, tab_skills, tab_pred = st.tabs(
+    ["Distribution & Audit", "By Job Role", "By Country", "By Skill", "USD Salary Estimator (ML)"]
+)
+
+# Pre-cached single bundle avoids recomputation on tab switching
+sort_opt = st.session_state.get("sal_sort_opt", "sample_size")
+sal_view = get_cached_salary_view(currency, min_n, sort_opt)
+cohort_df = sal_view["cohort_df"]
+dist_meta = sal_view["dist_meta"]
 stats = dist_meta.get("stats") or {}
 
 render_kpi_row(
@@ -65,10 +68,6 @@ st.caption(
     f"All amounts above are strictly **{currency} annualized** (original currency preserved; no assumed FX conversions)."
 )
 
-tab_dist, tab_roles, tab_geo, tab_skills, tab_pred = st.tabs(
-    ["Distribution & Audit", "By Job Role", "By Country", "By Skill", "USD Salary Estimator (ML)"]
-)
-
 with tab_dist:
     st.plotly_chart(
         chart_builder.build_salary_histogram(
@@ -78,19 +77,22 @@ with tab_dist:
             subtitle=f"Bounds applied: {dist_meta.get('bounds_applied')} · Source unit mix: {dist_meta.get('source_frequency_mix')}",
         ),
         width="stretch",
+        config=PLOTLY_CONFIG,
     )
-    excl_df = pd.DataFrame(
-        [{"validation_flag": k, "records": v} for k, v in cov["exclusion_breakdown"].items()]
-    )
+    excl_df = pd.DataFrame([{"validation_flag": k, "records": v} for k, v in cov["exclusion_breakdown"].items()])
     if not excl_df.empty:
         st.markdown("**Excluded Unreliable Records Breakdown (All Currencies)**")
         st.dataframe(excl_df, width="stretch", hide_index=True)
 
 with tab_roles:
-    sort_opt = st.radio("Rank roles by", ["sample_size", "median_annual"], horizontal=True, format_func=lambda s: "Most Postings" if s == "sample_size" else "Highest Median")
-    roles_sal, _ = salary_analytics.salary_by_job_role(
-        jobs_df, salary_df, currency=currency, min_sample_size=min_n, top_n=18, sort_by=sort_opt
+    picked_sort = st.radio(
+        "Rank roles by",
+        ["sample_size", "median_annual"],
+        horizontal=True,
+        key="sal_sort_opt",
+        format_func=lambda s: "Most Postings" if s == "sample_size" else "Highest Median",
     )
+    roles_sal = get_cached_salary_view(currency, min_n, picked_sort)["roles_sal"]
     st.plotly_chart(
         chart_builder.build_salary_range_chart(
             roles_sal,
@@ -100,11 +102,12 @@ with tab_roles:
             subtitle=f"Filtered to roles with n ≥ {min_n} valid postings",
         ),
         width="stretch",
+        config=PLOTLY_CONFIG,
     )
     st.dataframe(roles_sal, width="stretch", hide_index=True)
 
 with tab_geo:
-    c_sal, _ = salary_analytics.salary_by_country(jobs_df, salary_df, currency=currency, min_sample_size=min_n, top_n=15)
+    c_sal = sal_view["country_sal"]
     st.plotly_chart(
         chart_builder.build_salary_range_chart(
             c_sal,
@@ -114,13 +117,12 @@ with tab_geo:
             subtitle=f"ISO-2 verified countries with n ≥ {min_n}",
         ),
         width="stretch",
+        config=PLOTLY_CONFIG,
     )
     st.dataframe(c_sal, width="stretch", hide_index=True)
 
 with tab_skills:
-    sk_sal, _ = salary_analytics.salary_by_skill(
-        jobs_df, job_skills_df, skills_df, salary_df, currency=currency, min_sample_size=min_n, top_n=20
-    )
+    sk_sal = sal_view["skill_sal"]
     st.plotly_chart(
         chart_builder.build_salary_range_chart(
             sk_sal,
@@ -130,6 +132,7 @@ with tab_skills:
             subtitle=f"Requires n ≥ {min_n}; note single-employer batch postings can narrow IQR",
         ),
         width="stretch",
+        config=PLOTLY_CONFIG,
     )
     st.dataframe(sk_sal, width="stretch", hide_index=True)
 
@@ -197,5 +200,6 @@ with tab_pred:
                     subtitle="Lower RMSE is better (GroupShuffleSplit by company_name)",
                 ),
                 width="stretch",
+                config=PLOTLY_CONFIG,
             )
             st.dataframe(comp_df, width="stretch", hide_index=True)
