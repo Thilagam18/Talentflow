@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "project": "TalentFlow AI",
+  "last_updated": "2026-12-22T06:35:43.502633+00:00",
+  "notes": "Updated automatically by prepare_dataset.py using verified raw files and SHA-256 checksums.",
+  "datasets": [
+    {
+      "key": "multi_ats_job_postings",
+      "name": "Multi-ATS Global Job Postings Snapshot (June 2026)",
+      "optional": 0,
+      "status": "ingested",
+      "license": "CC BY 4.0",
+      "version": "2026-06",
+      "source_url": "https://huggingface.co/datasets/NextGig-Rocks/global-job-postings-multi-ats",
+      "retrieved_at": "2026-12-22T06:35:43.390939+00:00",
+      "file_size_bytes": 39789167,
+      "record_count": 112816,
+      "sha256": "b80c4d541eec3649c5b8d0143a11ddbc9a60691e1c27f6d574b501d4c9ff3f14",
+      "notes": "Attribution: NextGig (https://www.nextgig.rocks). Point-in-time snapshot; sparse date_posted."
+    },
+    {
+      "key": "esco_taxonomy",
+      "name": "ESCO Occupation & Skills Taxonomy",
+      "optional": 0,
+      "status": "partial_api_sample",
+      "license": "CC BY 4.0 / Decision 2011/833/EU",
+      "version": "API v1.2.x check",
+      "source_url": "https://esco.ec.europa.eu/en/use-esco/download",
+      "retrieved_at": "2026-12-22T06:35:43.390939+00:00",
+      "file_size_bytes": null,
+      "record_count": null,
+      "sha256": null,
+      "notes": "Only partial ESCO REST API JSON samples are present; excluded from integrated SQLite tables to avoid taxonomy bias. Download the full English CSV package from https://esco.ec.europa.eu/en/use-esco/download and place the CSVs in data/raw/esco/ to integrate full ESCO."
+    },
+    {
+      "key": "onet_taxonomy",
+      "name": "O*NET 31.1 Database (December 2026 Release)",
+      "optional": 0,
+      "status": "ingested",
+      "license": "CC BY 4.0",
+      "version": "31.1",
+      "source_url": "https://www.onetcenter.org/dl_files/database/db_31_1_csv.zip",
+      "retrieved_at": "2026-12-22T06:35:43.390939+00:00",
+      "file_size_bytes": 16239249,
+      "record_count": 1016,
+      "sha256": "34cc83255d3b112094f404470b2b122dee955261c56fed4a5fc7271ec3edb9cf",
+      "notes": "Attribution: O*NET Database, U.S. Department of Labor/ETA."
+    },
+    {
+      "key": "headcountlabs_subset",
+      "name": "HeadcountLabs Tech & Software Jobs Snapshot (2026-10-19)",
+      "optional": 1,
+      "status": "ingested",
+      "license": "ODbL 1.0 (DbCL 1.0 for database contents)",
+      "version": "2026-10-19",
+      "source_url": "https://huggingface.co/datasets/HeadcountLabs/tech-jobs",
+      "retrieved_at": "2026-12-22T06:35:43.390939+00:00",
+      "file_size_bytes": 48962572,
+      "record_count": 300280,
+      "sha256": "12c8391439d58ce24698c17e88b7c63bcccfdfbf7a1001cafce55a663c084a1e",
+      "notes": "Supplementary active-job snapshot; no description/skills text in public parquet."
+    }
+  ]
+}

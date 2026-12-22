@@ -1,0 +1,59 @@
+# Python & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Datasets (preserve provenance manifest & documentation only)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Local Databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Generated Reports & Exports
+outputs/reports/*
+!outputs/reports/.gitkeep
+*.pdf
+
+# Trained Model Artifacts (exclude by default; host in GitHub Release alongside Parquet)
+# To commit the compact 1.76 MB models directly, comment out the two lines below:
+artifacts/
+saved_models/
+*.joblib
+*.pkl
+
+# Testing & IDE
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

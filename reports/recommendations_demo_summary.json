@@ -1,0 +1,358 @@
+{
+  "total_role_profiles_built": 373,
+  "profiles": [
+    {
+      "profile_name": "Data & AI Aspiring Analyst",
+      "goal_role": "Data Analyst",
+      "resolved_role": "Data Analyst",
+      "posting_count": 29,
+      "coverage_pct": 20.0,
+      "weighted_coverage_pct": 38.41,
+      "matched_count": 4,
+      "missing_count": 16,
+      "top_5_recommendations": [
+        {
+          "rank": 1,
+          "role_name": "Analyst",
+          "compatibility_score": 40.4,
+          "weighted_overlap_pct": 38.6,
+          "skill_similarity_pct": 39.2,
+          "posting_count": 41,
+          "matched_count": 5,
+          "missing_count": 15
+        },
+        {
+          "rank": 2,
+          "role_name": "Intern",
+          "compatibility_score": 37.7,
+          "weighted_overlap_pct": 32.5,
+          "skill_similarity_pct": 16.8,
+          "posting_count": 35,
+          "matched_count": 3,
+          "missing_count": 17
+        },
+        {
+          "rank": 3,
+          "role_name": "Data Analyst",
+          "compatibility_score": 33.6,
+          "weighted_overlap_pct": 38.4,
+          "skill_similarity_pct": 28.9,
+          "posting_count": 29,
+          "matched_count": 4,
+          "missing_count": 16
+        },
+        {
+          "rank": 4,
+          "role_name": "Customer Service Specialist",
+          "compatibility_score": 32.9,
+          "weighted_overlap_pct": 29.5,
+          "skill_similarity_pct": 25.4,
+          "posting_count": 21,
+          "matched_count": 4,
+          "missing_count": 16
+        },
+        {
+          "rank": 5,
+          "role_name": "Senior Analyst",
+          "compatibility_score": 32.5,
+          "weighted_overlap_pct": 33.3,
+          "skill_similarity_pct": 33.4,
+          "posting_count": 27,
+          "matched_count": 5,
+          "missing_count": 15
+        }
+      ],
+      "top_explanation": [
+        "**Analyst** scores **40.4/100** compatibility (not a hiring probability) across **41** skill-annotated job postings. Weighted skill overlap is **38.6%** and TF-IDF skill similarity is **39.2%**. Matching skills (5): Microsoft Excel, Communication, SQL, Data Analysis, Python. Key skills to close (15): Financial analysis, Financial modeling, Stakeholder Communication, Project Management, Microsoft Office. Experience-level alignment in observed postings: **28.6%**."
+      ],
+      "learning_roadmap_tiers": {
+        "High Priority": [
+          "Microsoft Power BI"
+        ],
+        "Medium Priority": [
+          "Tableau"
+        ],
+        "Additional Recommended": [
+          "Stakeholder Communication",
+          "Data visualization",
+          "Data Modeling",
+          "Git",
+          "Snowflake",
+          "Data governance"
+        ]
+      },
+      "top_5_learning_sequence": [
+        {
+          "sequence_order": 1,
+          "skill_name": "Microsoft Power BI",
+          "priority_tier": "High Priority",
+          "priority_score": 70.1,
+          "rationale": "65.5% of target-role postings; appears across 12 roles; O*NET Hot Technology"
+        },
+        {
+          "sequence_order": 2,
+          "skill_name": "Tableau",
+          "priority_tier": "Medium Priority",
+          "priority_score": 36.1,
+          "rationale": "24.1% of target-role postings; appears across 5 roles; O*NET Hot Technology"
+        },
+        {
+          "sequence_order": 3,
+          "skill_name": "Stakeholder Communication",
+          "priority_tier": "Additional Recommended",
+          "priority_score": 30.5,
+          "rationale": "20.7% of target-role postings; appears across 13 roles"
+        },
+        {
+          "sequence_order": 4,
+          "skill_name": "Data visualization",
+          "priority_tier": "Additional Recommended",
+          "priority_score": 28.3,
+          "rationale": "34.5% of target-role postings; appears across 5 roles"
+        },
+        {
+          "sequence_order": 5,
+          "skill_name": "Data Modeling",
+          "priority_tier": "Additional Recommended",
+          "priority_score": 28.0,
+          "rationale": "34.5% of target-role postings; appears across 7 roles"
+        }
+      ]
+    },
+    {
+      "profile_name": "Senior Software Engineer",
+      "goal_role": "Software Engineer",
+      "resolved_role": "Software Engineer",
+      "posting_count": 105,
+      "coverage_pct": 40.0,
+      "weighted_coverage_pct": 57.84,
+      "matched_count": 8,
+      "missing_count": 12,
+      "top_5_recommendations": [
+        {
+          "rank": 1,
+          "role_name": "Software Engineer",
+          "compatibility_score": 53.7,
+          "weighted_overlap_pct": 57.8,
+          "skill_similarity_pct": 56.2,
+          "posting_count": 105,
+          "matched_count": 8,
+          "missing_count": 12
+        },
+        {
+          "rank": 2,
+          "role_name": "Senior Software Engineer",
+          "compatibility_score": 51.3,
+          "weighted_overlap_pct": 48.2,
+          "skill_similarity_pct": 45.1,
+          "posting_count": 113,
+          "matched_count": 7,
+          "missing_count": 13
+        },
+        {
+          "rank": 3,
+          "role_name": "Lead Software Engineer",
+          "compatibility_score": 48.6,
+          "weighted_overlap_pct": 56.9,
+          "skill_similarity_pct": 44.2,
+          "posting_count": 22,
+          "matched_count": 7,
+          "missing_count": 13
+        },
+        {
+          "rank": 4,
+          "role_name": "Senior DevOps Engineer",
+          "compatibility_score": 43.9,
+          "weighted_overlap_pct": 44.0,
+          "skill_similarity_pct": 27.9,
+          "posting_count": 16,
+          "matched_count": 5,
+          "missing_count": 15
+        },
+        {
+          "rank": 5,
+          "role_name": "Sr Software Engineer",
+          "compatibility_score": 41.9,
+          "weighted_overlap_pct": 43.1,
+          "skill_similarity_pct": 44.9,
+          "posting_count": 16,
+          "matched_count": 7,
+          "missing_count": 13
+        }
+      ],
+      "top_explanation": [
+        "**Software Engineer** scores **53.7/100** compatibility (not a hiring probability) across **105** skill-annotated job postings. Weighted skill overlap is **57.8%** and TF-IDF skill similarity is **56.2%**. Matching skills (8): Python, Java, CI/CD, Amazon Web Services, SQL, Docker. Key skills to close (12): React, Agile, Microservices, TypeScript, C#. Experience-level alignment in observed postings: **2.5%**."
+      ],
+      "learning_roadmap_tiers": {
+        "High Priority": [
+          "React"
+        ],
+        "Medium Priority": [
+          "Agile",
+          "TypeScript",
+          "C#",
+          "Linux",
+          "C++",
+          "Spring Boot",
+          "Microservices"
+        ],
+        "Additional Recommended": []
+      },
+      "top_5_learning_sequence": [
+        {
+          "sequence_order": 1,
+          "skill_name": "React",
+          "priority_tier": "High Priority",
+          "priority_score": 67.2,
+          "rationale": "23.8% of target-role postings; appears across 10 roles; O*NET Hot Technology"
+        },
+        {
+          "sequence_order": 2,
+          "skill_name": "Agile",
+          "priority_tier": "Medium Priority",
+          "priority_score": 52.7,
+          "rationale": "19.1% of target-role postings; appears across 17 roles"
+        },
+        {
+          "sequence_order": 3,
+          "skill_name": "TypeScript",
+          "priority_tier": "Medium Priority",
+          "priority_score": 46.1,
+          "rationale": "13.3% of target-role postings; appears across 8 roles; O*NET Hot Technology"
+        },
+        {
+          "sequence_order": 4,
+          "skill_name": "C#",
+          "priority_tier": "Medium Priority",
+          "priority_score": 42.6,
+          "rationale": "12.4% of target-role postings; appears across 5 roles; O*NET Hot Technology"
+        },
+        {
+          "sequence_order": 5,
+          "skill_name": "Linux",
+          "priority_tier": "Medium Priority",
+          "priority_score": 42.0,
+          "rationale": "10.5% of target-role postings; appears across 9 roles; O*NET Hot Technology"
+        }
+      ]
+    },
+    {
+      "profile_name": "Retail & Operations Associate",
+      "goal_role": "Customer Service Representative",
+      "resolved_role": "Customer Service Representative",
+      "posting_count": 478,
+      "coverage_pct": 20.0,
+      "weighted_coverage_pct": 48.07,
+      "matched_count": 4,
+      "missing_count": 16,
+      "top_5_recommendations": [
+        {
+          "rank": 1,
+          "role_name": "Cashier",
+          "compatibility_score": 59.2,
+          "weighted_overlap_pct": 63.6,
+          "skill_similarity_pct": 36.9,
+          "posting_count": 87,
+          "matched_count": 5,
+          "missing_count": 15
+        },
+        {
+          "rank": 2,
+          "role_name": "Sales Associate",
+          "compatibility_score": 49.9,
+          "weighted_overlap_pct": 45.2,
+          "skill_similarity_pct": 38.6,
+          "posting_count": 176,
+          "matched_count": 5,
+          "missing_count": 15
+        },
+        {
+          "rank": 3,
+          "role_name": "Full Time - Cashier",
+          "compatibility_score": 49.8,
+          "weighted_overlap_pct": 62.7,
+          "skill_similarity_pct": 31.2,
+          "posting_count": 18,
+          "matched_count": 5,
+          "missing_count": 15
+        },
+        {
+          "rank": 4,
+          "role_name": "Customer Service Rep",
+          "compatibility_score": 49.2,
+          "weighted_overlap_pct": 49.2,
+          "skill_similarity_pct": 38.0,
+          "posting_count": 57,
+          "matched_count": 5,
+          "missing_count": 15
+        },
+        {
+          "rank": 5,
+          "role_name": "Front End Entry Level",
+          "compatibility_score": 48.4,
+          "weighted_overlap_pct": 52.6,
+          "skill_similarity_pct": 21.1,
+          "posting_count": 41,
+          "matched_count": 3,
+          "missing_count": 17
+        }
+      ],
+      "top_explanation": [
+        "**Cashier** scores **59.2/100** compatibility (not a hiring probability) across **87** skill-annotated job postings. Weighted skill overlap is **63.6%** and TF-IDF skill similarity is **36.9%**. Matching skills (5): Customer Service, Cash Handling, Point of Sale (POS), Communication, Teamwork. Key skills to close (15): Inventory Management, Problem Solving, Food safety, Team Collaboration, POS systems. Experience-level alignment in observed postings: **94.6%**."
+      ],
+      "learning_roadmap_tiers": {
+        "High Priority": [
+          "Problem Solving"
+        ],
+        "Medium Priority": [
+          "Inventory Management",
+          "Safety Compliance",
+          "Team Collaboration"
+        ],
+        "Additional Recommended": [
+          "Sales",
+          "Microsoft Office",
+          "Cashiering",
+          "Compliance"
+        ]
+      },
+      "top_5_learning_sequence": [
+        {
+          "sequence_order": 1,
+          "skill_name": "Problem Solving",
+          "priority_tier": "High Priority",
+          "priority_score": 65.3,
+          "rationale": "46.0% of target-role postings; appears across 97 roles"
+        },
+        {
+          "sequence_order": 2,
+          "skill_name": "Inventory Management",
+          "priority_tier": "Medium Priority",
+          "priority_score": 50.5,
+          "rationale": "23.6% of target-role postings; appears across 125 roles"
+        },
+        {
+          "sequence_order": 3,
+          "skill_name": "Safety Compliance",
+          "priority_tier": "Medium Priority",
+          "priority_score": 47.6,
+          "rationale": "22.6% of target-role postings; appears across 106 roles"
+        },
+        {
+          "sequence_order": 4,
+          "skill_name": "Team Collaboration",
+          "priority_tier": "Medium Priority",
+          "priority_score": 37.8,
+          "rationale": "13.0% of target-role postings; appears across 128 roles"
+        },
+        {
+          "sequence_order": 5,
+          "skill_name": "Sales",
+          "priority_tier": "Additional Recommended",
+          "priority_score": 32.6,
+          "rationale": "19.9% of target-role postings; appears across 66 roles"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "demand_forecasting": {
+    "multi_ats_job_postings": {
+      "status": "blocked_insufficient_history",
+      "forecast_generated": false,
+      "feasibility": {
+        "feasible": false,
+        "months_count": 68,
+        "dominant_month": "2026-06",
+        "dominant_share_pct": 90.83,
+        "survivorship_bias_flag": true,
+        "reason": "Single-month snapshot (2026-06); ~80% missing date_posted; not valid for historical trend forecasting."
+      },
+      "limitations": [
+        "Posting-volume forecasts require longitudinal monthly snapshots collected consistently over time.",
+        "A single snapshot cannot distinguish real hiring trends from listing expiration / survivorship bias.",
+        "Even with longitudinal data, job-posting volume is a proxy for recruitment activity, not guaranteed employment growth."
+      ]
+    },
+    "headcountlabs_subset": {
+      "status": "blocked_insufficient_history",
+      "forecast_generated": false,
+      "feasibility": {
+        "feasible": false,
+        "months_count": 193,
+        "dominant_month": "2026-09",
+        "dominant_share_pct": 28.42,
+        "survivorship_bias_flag": true,
+        "reason": "Active-listing snapshot (Sep-Oct 2026); earlier posted_at months suffer severe survivorship bias because closed jobs were removed."
+      },
+      "limitations": [
+        "Posting-volume forecasts require longitudinal monthly snapshots collected consistently over time.",
+        "A single snapshot cannot distinguish real hiring trends from listing expiration / survivorship bias.",
+        "Even with longitudinal data, job-posting volume is a proxy for recruitment activity, not guaranteed employment growth."
+      ]
+    },
+    "role_software_engineer": {
+      "status": "blocked_insufficient_history",
+      "forecast_generated": false,
+      "feasibility": {
+        "feasible": false,
+        "months_count": 136,
+        "dominant_month": "2026-09",
+        "dominant_share_pct": 32.42,
+        "survivorship_bias_flag": true,
+        "reason": "Active-listing snapshot (Sep-Oct 2026); earlier posted_at months suffer severe survivorship bias because closed jobs were removed."
+      }
+    }
+  },
+  "salary_prediction": {
+    "status": "trained",
+    "metadata": {
+      "currency": "USD",
+      "period": "annualized (original currency)",
+      "valid_before_outliers": 109732,
+      "outliers_excluded": 413,
+      "final_count": 109319,
+      "bounds_applied": [
+        1000.0,
+        1000000.0
+      ],
+      "source_key": "multi_ats_job_postings",
+      "rows_available": 42842,
+      "unique_companies": 7428,
+      "sufficient": true,
+      "features": [
+        "title_text",
+        "skills_text",
+        "skill_count",
+        "country_cat",
+        "experience_level",
+        "employment_type",
+        "work_model"
+      ],
+      "train_rows": 33721,
+      "test_rows": 9121,
+      "train_companies": 5942,
+      "test_companies": 1486,
+      "split_strategy": "GroupShuffleSplit by company_name (80/20)",
+      "target_transform": "log1p / expm1 (evaluated in original currency)"
+    },
+    "best_model_name": "Gradient Boosting Regressor",
+    "saved_path": "C:\\Users\\THILAGAM\\.gemini\\antigravity\\scratch\\talentflow-ai\\saved_models\\salary_predictor_usd.joblib",
+    "model_comparison": [
+      {
+        "model": "Gradient Boosting Regressor",
+        "mae": 19780.83,
+        "rmse": 37624.62,
+        "r2": 0.5022,
+        "median_ae": 11201.61,
+        "train_rows": 33721,
+        "test_rows": 9121,
+        "currency": "USD"
+      },
+      {
+        "model": "Random Forest Regressor",
+        "mae": 19542.32,
+        "rmse": 38138.19,
+        "r2": 0.4885,
+        "median_ae": 10648.41,
+        "train_rows": 33721,
+        "test_rows": 9121,
+        "currency": "USD"
+      },
+      {
+        "model": "Linear Regression",
+        "mae": 22690.99,
+        "rmse": 41812.99,
+        "r2": 0.3852,
+        "median_ae": 12938.1,
+        "train_rows": 33721,
+        "test_rows": 9121,
+        "currency": "USD"
+      },
+      {
+        "model": "Median Baseline",
+        "mae": 33985.37,
+        "rmse": 56319.92,
+        "r2": -0.1154,
+        "median_ae": 19418.4,
+        "train_rows": 33721,
+        "test_rows": 9121,
+        "currency": "USD"
+      }
+    ],
+    "sample_predictions": [
+      {
+        "title_text": "Product Builder",
+        "country_cat": "United States",
+        "experience_level": "Unspecified",
+        "actual_salary": 153000.0,
+        "predicted_salary": 130157.21,
+        "residual": 22842.79
+      },
+      {
+        "title_text": "Dairy Stocker",
+        "country_cat": "United States",
+        "experience_level": "Unspecified",
+        "actual_salary": 34320.0,
+        "predicted_salary": 48857.36,
+        "residual": -14537.36
+      },
+      {
+        "title_text": "Parking Lot Attendant",
+        "country_cat": "United States",
+        "experience_level": "Unspecified",
+        "actual_salary": 34320.0,
+        "predicted_salary": 31950.18,
+        "residual": 2369.82
+      },
+      {
+        "title_text": "Warehouse Associate",
+        "country_cat": "United States",
+        "experience_level": "Entry",
+        "actual_salary": 44720.0,
+        "predicted_salary": 40311.06,
+        "residual": 4408.94
+      },
+      {
+        "title_text": "Overnight Warehouse Associate",
+        "country_cat": "United States",
+        "experience_level": "Unspecified",
+        "actual_salary": 42640.0,
+        "predicted_salary": 43420.87,
+        "residual": -780.87
+      },
+      {
+        "title_text": "Part-time Warehouse Associate",
+        "country_cat": "United States",
+        "experience_level": "Unspecified",
+        "actual_salary": 42640.0,
+        "predicted_salary": 36761.45,
+        "residual": 5878.55
+      },
+      {
+        "title_text": "Full-time",
+        "country_cat": "United States",
+        "experience_level": "Unspecified",
+        "actual_salary": 37960.0,
+        "predicted_salary": 49686.17,
+        "residual": -11726.17
+      },
+      {
+        "title_text": "Overnight Assistant Manager",
+        "country_cat": "United States",
+        "experience_level": "Unspecified",
+        "actual_salary": 50960.0,
+        "predicted_salary": 43648.29,
+        "residual": 7311.71
+      },
+      {
+        "title_text": "Truck Unloader",
+        "country_cat": "United States",
+        "experience_level": "Unspecified",
+        "actual_salary": 34840.0,
+        "predicted_salary": 41101.29,
+        "residual": -6261.29
+      },
+      {
+        "title_text": "Teammate",
+        "country_cat": "United States",
+        "experience_level": "Unspecified",
+        "actual_salary": 38480.0,
+        "predicted_salary": 41160.04,
+        "residual": -2680.04
+      }
+    ]
+  },
+  "job_clustering": {
+    "status": "trained",
+    "records_clustered": 40000,
+    "best_k": 12,
+    "best_metrics": {
+      "k": 12.0,
+      "silhouette_score": 0.1522,
+      "calinski_harabasz": 2137.91,
+      "davies_bouldin": 2.2355,
+      "inertia": 21481.89
+    },
+    "pca_explained_variance_pct": 17.36,
+    "saved_path": "C:\\Users\\THILAGAM\\.gemini\\antigravity\\scratch\\talentflow-ai\\saved_models\\job_role_clustering.joblib",
+    "k_evaluation": [
+      {
+        "k": 6,
+        "silhouette_score": 0.1082,
+        "calinski_harabasz": 2358.13,
+        "davies_bouldin": 2.6012,
+        "inertia": 26347.63
+      },
+      {
+        "k": 8,
+        "silhouette_score": 0.1251,
+        "calinski_harabasz": 2234.11,
+        "davies_bouldin": 2.5479,
+        "inertia": 24542.26
+      },
+      {
+        "k": 10,
+        "silhouette_score": 0.1205,
+        "calinski_harabasz": 2093.7,
+        "davies_bouldin": 2.4983,
+        "inertia": 23185.67
+      },
+      {
+        "k": 12,
+        "silhouette_score": 0.1522,
+        "calinski_harabasz": 2137.91,
+        "davies_bouldin": 2.2355,
+        "inertia": 21481.89
+      }
+    ],
+    "cluster_profiles": [
+      {
+        "cluster_id": 7,
+        "cluster_label": "C7: Customer Service, Customer service (Customer Service Representat)",
+        "job_count": 6407,
+        "share_pct": 16.02,
+        "top_roles": "Customer Service Representative, Pharmacy Technician, Salesperson, Full-time",
+        "top_skills": "Customer Service, Customer service, Communication, Inventory Management, Cash Handling, Teamwork"
+      },
+      {
+        "cluster_id": 4,
+        "cluster_label": "C4: Documentation, Patient Care (Registered Nurse)",
+        "job_count": 5223,
+        "share_pct": 13.06,
+        "top_roles": "Registered Nurse, Physical Therapist, Patient Care Technician, Medical Assistant",
+        "top_skills": "Documentation, Patient Care, Communication, Patient care, Team collaboration, Patient assessment"
+      },
+      {
+        "cluster_id": 6,
+        "cluster_label": "C6: Data Analysis, Communication (Behavior Technician)",
+        "job_count": 4156,
+        "share_pct": 10.39,
+        "top_roles": "Behavior Technician, Registered Behavior Technician, Full-time, TEACHER",
+        "top_skills": "Data Analysis, Communication, Data analysis, Cross\u2011functional collaboration, Stakeholder Management, Classroom Management"
+      },
+      {
+        "cluster_id": 9,
+        "cluster_label": "C9: Team Leadership, Process Improvement (Full-time)",
+        "job_count": 4143,
+        "share_pct": 10.36,
+        "top_roles": "Full-time, Kitchen Assistant, Operations Manager, Kitchen Team Leader",
+        "top_skills": "Team Leadership, Process Improvement, Team leadership, Communication, Compliance, Regulatory Compliance"
+      },
+      {
+        "cluster_id": 8,
+        "cluster_label": "C8: Safety compliance, Safety Compliance (Full-time)",
+        "job_count": 3685,
+        "share_pct": 9.21,
+        "top_roles": "Full-time, Warehouse Associate, Cook, Housekeeper",
+        "top_skills": "Safety compliance, Safety Compliance, Teamwork, Communication, Customer service, Inventory management"
+      },
+      {
+        "cluster_id": 5,
+        "cluster_label": "C5: Sales, Customer Service (Territory Manager)",
+        "job_count": 2930,
+        "share_pct": 7.32,
+        "top_roles": "Territory Manager, Outside Sales Representative, Insurance Agent, Sales Representative",
+        "top_skills": "Sales, Customer Service, Communication, Negotiation, Relationship Building, CRM"
+      },
+      {
+        "cluster_id": 2,
+        "cluster_label": "C2: Project Management, Project management (Project Manager)",
+        "job_count": 2775,
+        "share_pct": 6.94,
+        "top_roles": "Project Manager, Senior Project Manager, Project Coordinator, Project Engineer",
+        "top_skills": "Project Management, Project management, Communication, Risk Management, Stakeholder Management, Stakeholder Engagement"
+      },
+      {
+        "cluster_id": 0,
+        "cluster_label": "C0: Microsoft Excel, Microsoft Office (Administrative Assistant)",
+        "job_count": 2720,
+        "share_pct": 6.8,
+        "top_roles": "Administrative Assistant, Full-time, Accountant, Financial Analyst",
+        "top_skills": "Microsoft Excel, Microsoft Office, Communication, Microsoft Power BI, Data Analysis, SQL"
+      },
+      {
+        "cluster_id": 11,
+        "cluster_label": "C11: Python, CI/CD (Senior Software Engineer)",
+        "job_count": 2603,
+        "share_pct": 6.51,
+        "top_roles": "Senior Software Engineer, Software Engineer, Data Engineer, Custom Software Engineer",
+        "top_skills": "Python, CI/CD, SQL, Amazon Web Services, Java, Kubernetes"
+      },
+      {
+        "cluster_id": 3,
+        "cluster_label": "C3: Communication, Problem Solving (Customer Service Representat)",
+        "job_count": 2359,
+        "share_pct": 5.9,
+        "top_roles": "Customer Service Representative, HP Retail Sales Representative, Shift Supervisor, Assistant Manager",
+        "top_skills": "Communication, Problem Solving, Customer Service, Problem solving, Teamwork, Customer service"
+      },
+      {
+        "cluster_id": 1,
+        "cluster_label": "C1: Safety compliance, Troubleshooting (Maintenance Technician)",
+        "job_count": 1905,
+        "share_pct": 4.76,
+        "top_roles": "Maintenance Technician, Service Technician, Full-time, Maintenance Supervisor",
+        "top_skills": "Safety compliance, Troubleshooting, Electrical, Plumbing, Customer service, Preventive maintenance"
+      },
+      {
+        "cluster_id": 10,
+        "cluster_label": "C10: Patrol, Customer Service (Security Officer)",
+        "job_count": 1094,
+        "share_pct": 2.73,
+        "top_roles": "Security Officer, Security Guard, Security Professional Flex Officer, Security Officer Patrol",
+        "top_skills": "Patrol, Customer Service, Incident Response, Customer service, Communication, Access Control"
+      }
+    ]
+  }
+}

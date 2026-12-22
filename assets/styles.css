@@ -1,0 +1,263 @@
+/* TalentFlow AI — SaaS Light Design System */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --tf-primary: #0F172A;
+    --tf-accent: #2563EB;
+    --tf-accent-hover: #1D4ED8;
+    --tf-accent-soft: #EFF6FF;
+    --tf-secondary: #0D9488;
+    --tf-warning: #D97706;
+    --tf-warning-soft: #FFFBEB;
+    --tf-danger: #DC2626;
+    --tf-bg: #F8FAFC;
+    --tf-surface: #FFFFFF;
+    --tf-border: #E2E8F0;
+    --tf-text: #0F172A;
+    --tf-text-secondary: #475569;
+    --tf-text-muted: #64748B;
+    --tf-radius: 12px;
+    --tf-radius-sm: 8px;
+    --tf-shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+}
+
+/* Global Typography & Canvas */
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.stApp {
+    background-color: var(--tf-bg);
+    color: var(--tf-text);
+}
+
+.block-container {
+    max-width: 1320px;
+    padding-top: 1.75rem;
+    padding-bottom: 3rem;
+}
+
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+    background-color: var(--tf-surface);
+    border-right: 1px solid var(--tf-border);
+}
+
+.tf-brand {
+    padding: 0.25rem 0 1rem 0;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--tf-border);
+}
+
+.tf-brand-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--tf-primary);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.tf-brand-sub {
+    font-size: 0.76rem;
+    color: var(--tf-text-muted);
+    margin: 0.2rem 0 0 0;
+    line-height: 1.4;
+}
+
+.tf-sidebar-meta {
+    margin-top: 1rem;
+    padding: 0.75rem 0.85rem;
+    background-color: var(--tf-bg);
+    border: 1px solid var(--tf-border);
+    border-radius: var(--tf-radius-sm);
+    font-size: 0.76rem;
+    color: var(--tf-text-secondary);
+    line-height: 1.5;
+}
+
+.tf-sidebar-meta strong {
+    color: var(--tf-primary);
+    font-weight: 600;
+}
+
+/* Page Header */
+.tf-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid var(--tf-border);
+}
+
+.tf-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tf-accent);
+    margin: 0 0 0.35rem 0;
+}
+
+.tf-page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--tf-primary);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.tf-page-subtitle {
+    font-size: 0.94rem;
+    color: var(--tf-text-secondary);
+    margin: 0.4rem 0 0 0;
+    max-width: 72ch;
+    line-height: 1.55;
+}
+
+/* Status Pill */
+.tf-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+.tf-badge-pending {
+    background-color: var(--tf-warning-soft);
+    color: var(--tf-warning);
+    border: 1px solid #FDE68A;
+}
+
+.tf-badge-info {
+    background-color: var(--tf-accent-soft);
+    color: var(--tf-accent);
+    border: 1px solid #BFDBFE;
+}
+
+.tf-badge-ready {
+    background-color: #F0FDFA;
+    color: var(--tf-secondary);
+    border: 1px solid #99F6E4;
+}
+
+/* KPI Card */
+.tf-kpi-card {
+    background-color: var(--tf-surface);
+    border: 1px solid var(--tf-border);
+    border-radius: var(--tf-radius);
+    padding: 1.1rem 1.2rem;
+    box-shadow: var(--tf-shadow-sm);
+    height: 100%;
+}
+
+.tf-kpi-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--tf-text-muted);
+    margin: 0 0 0.45rem 0;
+}
+
+.tf-kpi-value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--tf-primary);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.tf-kpi-meta {
+    font-size: 0.76rem;
+    color: var(--tf-text-muted);
+    margin: 0.38rem 0 0 0;
+}
+
+/* Surface Panel & Empty State */
+.tf-panel {
+    background-color: var(--tf-surface);
+    border: 1px solid var(--tf-border);
+    border-radius: var(--tf-radius);
+    padding: 1.25rem 1.4rem;
+    box-shadow: var(--tf-shadow-sm);
+    margin-bottom: 1rem;
+}
+
+.tf-panel-title {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--tf-primary);
+    margin: 0 0 0.65rem 0;
+}
+
+.tf-panel-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--tf-text-secondary);
+    font-size: 0.89rem;
+    line-height: 1.7;
+}
+
+.tf-empty-state {
+    background-color: var(--tf-surface);
+    border: 1px dashed #CBD5E1;
+    border-radius: var(--tf-radius);
+    padding: 1.6rem 1.4rem;
+    text-align: left;
+    margin-top: 0.5rem;
+}
+
+.tf-empty-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--tf-primary);
+    margin: 0 0 0.35rem 0;
+}
+
+.tf-empty-desc {
+    font-size: 0.88rem;
+    color: var(--tf-text-secondary);
+    margin: 0;
+    line-height: 1.55;
+    max-width: 72ch;
+}
+
+/* Clean Buttons & Tabs */
+.stButton > button[kind="primary"],
+.stDownloadButton > button[kind="primary"] {
+    background-color: var(--tf-accent);
+    border-color: var(--tf-accent);
+    border-radius: var(--tf-radius-sm);
+    font-weight: 600;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stDownloadButton > button[kind="primary"]:hover {
+    background-color: var(--tf-accent-hover);
+    border-color: var(--tf-accent-hover);
+}
+
+footer {
+    visibility: hidden;
+}
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 1.25rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .tf-page-title {
+        font-size: 1.4rem;
+    }
+}

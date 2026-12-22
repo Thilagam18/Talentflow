@@ -1,0 +1,1088 @@
+{
+  "workforce_kpis": {
+    "total_postings": 406294,
+    "unique_companies": 47984,
+    "unique_countries_iso2": 61,
+    "unique_countries_all": 516,
+    "unique_roles": 204701,
+    "sources_count": 2,
+    "work_model_coverage_pct": 42.41,
+    "industry_coverage_pct": 1.74,
+    "top_role": "software engineer",
+    "top_country": "United States"
+  },
+  "top_10_roles": [
+    {
+      "job_role": "software engineer",
+      "posting_count": 4066,
+      "share_pct": 1.0
+    },
+    {
+      "job_role": "senior software engineer",
+      "posting_count": 3628,
+      "share_pct": 0.89
+    },
+    {
+      "job_role": "data engineer",
+      "posting_count": 2089,
+      "share_pct": 0.51
+    },
+    {
+      "job_role": "data scientist",
+      "posting_count": 1473,
+      "share_pct": 0.36
+    },
+    {
+      "job_role": "senior data engineer",
+      "posting_count": 1437,
+      "share_pct": 0.35
+    },
+    {
+      "job_role": "devops engineer",
+      "posting_count": 1405,
+      "share_pct": 0.35
+    },
+    {
+      "job_role": "custom software engineer",
+      "posting_count": 1262,
+      "share_pct": 0.31
+    },
+    {
+      "job_role": "java developer",
+      "posting_count": 1176,
+      "share_pct": 0.29
+    },
+    {
+      "job_role": "network engineer",
+      "posting_count": 1092,
+      "share_pct": 0.27
+    },
+    {
+      "job_role": "ai engineer",
+      "posting_count": 960,
+      "share_pct": 0.24
+    }
+  ],
+  "top_10_countries_iso": [
+    {
+      "country": "United States",
+      "country_iso2": "US",
+      "posting_count": 205742,
+      "share_pct": 57.84
+    },
+    {
+      "country": "India",
+      "country_iso2": "IN",
+      "posting_count": 38260,
+      "share_pct": 10.76
+    },
+    {
+      "country": "United Kingdom",
+      "country_iso2": "GB",
+      "posting_count": 14833,
+      "share_pct": 4.17
+    },
+    {
+      "country": "Canada",
+      "country_iso2": "CA",
+      "posting_count": 13120,
+      "share_pct": 3.69
+    },
+    {
+      "country": "France",
+      "country_iso2": "FR",
+      "posting_count": 8107,
+      "share_pct": 2.28
+    },
+    {
+      "country": "Germany",
+      "country_iso2": "DE",
+      "posting_count": 7193,
+      "share_pct": 2.02
+    },
+    {
+      "country": "Singapore",
+      "country_iso2": "SG",
+      "posting_count": 4552,
+      "share_pct": 1.28
+    },
+    {
+      "country": "Poland",
+      "country_iso2": "PL",
+      "posting_count": 4520,
+      "share_pct": 1.27
+    },
+    {
+      "country": "Brazil",
+      "country_iso2": "BR",
+      "posting_count": 3466,
+      "share_pct": 0.97
+    },
+    {
+      "country": "Spain",
+      "country_iso2": "ES",
+      "posting_count": 3435,
+      "share_pct": 0.97
+    }
+  ],
+  "work_models": [
+    {
+      "work_model": "On-site",
+      "posting_count": 101269,
+      "share_pct": 58.78
+    },
+    {
+      "work_model": "Hybrid",
+      "posting_count": 42419,
+      "share_pct": 24.62
+    },
+    {
+      "work_model": "Remote",
+      "posting_count": 28606,
+      "share_pct": 16.6
+    }
+  ],
+  "employment_types": [
+    {
+      "employment_type": "Full-time",
+      "posting_count": 245823,
+      "share_pct": 77.93
+    },
+    {
+      "employment_type": "Part-time",
+      "posting_count": 20083,
+      "share_pct": 6.37
+    },
+    {
+      "employment_type": "Contract",
+      "posting_count": 14826,
+      "share_pct": 4.7
+    },
+    {
+      "employment_type": "Internship",
+      "posting_count": 2334,
+      "share_pct": 0.74
+    },
+    {
+      "employment_type": "Cdi",
+      "posting_count": 1628,
+      "share_pct": 0.52
+    },
+    {
+      "employment_type": "Permanent",
+      "posting_count": 1623,
+      "share_pct": 0.51
+    },
+    {
+      "employment_type": "Full time, Regular",
+      "posting_count": 1515,
+      "share_pct": 0.48
+    },
+    {
+      "employment_type": "Full time, Internship",
+      "posting_count": 1263,
+      "share_pct": 0.4
+    }
+  ],
+  "top_10_companies": [
+    {
+      "company_name": "Endeavor IT Solution",
+      "posting_count": 3868,
+      "share_pct": 1.03
+    },
+    {
+      "company_name": "Oracle",
+      "posting_count": 2313,
+      "share_pct": 0.62
+    },
+    {
+      "company_name": "EPAM Systems",
+      "posting_count": 2273,
+      "share_pct": 0.61
+    },
+    {
+      "company_name": "Insight Global",
+      "posting_count": 2206,
+      "share_pct": 0.59
+    },
+    {
+      "company_name": "Chase-",
+      "posting_count": 1953,
+      "share_pct": 0.52
+    },
+    {
+      "company_name": "JPMC",
+      "posting_count": 1951,
+      "share_pct": 0.52
+    },
+    {
+      "company_name": "Allied Universal",
+      "posting_count": 1941,
+      "share_pct": 0.52
+    },
+    {
+      "company_name": "Wipro Limited",
+      "posting_count": 1908,
+      "share_pct": 0.51
+    },
+    {
+      "company_name": "Greene King",
+      "posting_count": 1762,
+      "share_pct": 0.47
+    },
+    {
+      "company_name": "Apple",
+      "posting_count": 1600,
+      "share_pct": 0.43
+    }
+  ],
+  "industry_coverage": {
+    "non_null_count": 7059,
+    "total_rows": 406294,
+    "coverage_pct": 1.74,
+    "reliable": false,
+    "warning": "Only 7,059 of 406,294 postings (1.74%) report industry. Results reflect that narrow subset and are not representative of the full dataset."
+  },
+  "top_20_skills": [
+    {
+      "skill_name": "Customer Service",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 19302,
+      "share_of_annotated_jobs_pct": 25.28
+    },
+    {
+      "skill_name": "Communication",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 13363,
+      "share_of_annotated_jobs_pct": 17.5
+    },
+    {
+      "skill_name": "Safety Compliance",
+      "skill_category": "job_extracted",
+      "skill_type": "domain_or_other",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 6993,
+      "share_of_annotated_jobs_pct": 9.16
+    },
+    {
+      "skill_name": "Inventory Management",
+      "skill_category": "job_extracted",
+      "skill_type": "domain_or_other",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 6971,
+      "share_of_annotated_jobs_pct": 9.13
+    },
+    {
+      "skill_name": "Team leadership",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 5987,
+      "share_of_annotated_jobs_pct": 7.84
+    },
+    {
+      "skill_name": "Team Collaboration",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 5796,
+      "share_of_annotated_jobs_pct": 7.59
+    },
+    {
+      "skill_name": "Teamwork",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 5314,
+      "share_of_annotated_jobs_pct": 6.96
+    },
+    {
+      "skill_name": "Problem Solving",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 5000,
+      "share_of_annotated_jobs_pct": 6.55
+    },
+    {
+      "skill_name": "Documentation",
+      "skill_category": "job_extracted",
+      "skill_type": "domain_or_other",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 4950,
+      "share_of_annotated_jobs_pct": 6.48
+    },
+    {
+      "skill_name": "Data Analysis",
+      "skill_category": "job_extracted",
+      "skill_type": "technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 4321,
+      "share_of_annotated_jobs_pct": 5.66
+    },
+    {
+      "skill_name": "Microsoft Office",
+      "skill_category": "job_extracted",
+      "skill_type": "technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 4188,
+      "share_of_annotated_jobs_pct": 5.48
+    },
+    {
+      "skill_name": "Project Management",
+      "skill_category": "job_extracted",
+      "skill_type": "domain_or_other",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 4084,
+      "share_of_annotated_jobs_pct": 5.35
+    },
+    {
+      "skill_name": "Time Management",
+      "skill_category": "transferable_skill",
+      "skill_type": "non_technical",
+      "in_onet": 1,
+      "is_hot_technology": 0,
+      "mention_count": 3678,
+      "share_of_annotated_jobs_pct": 4.82
+    },
+    {
+      "skill_name": "Patient Care",
+      "skill_category": "job_extracted",
+      "skill_type": "domain_or_other",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 3583,
+      "share_of_annotated_jobs_pct": 4.69
+    },
+    {
+      "skill_name": "Cash Handling",
+      "skill_category": "job_extracted",
+      "skill_type": "domain_or_other",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 3285,
+      "share_of_annotated_jobs_pct": 4.3
+    },
+    {
+      "skill_name": "Sales",
+      "skill_category": "job_extracted",
+      "skill_type": "domain_or_other",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 3077,
+      "share_of_annotated_jobs_pct": 4.03
+    },
+    {
+      "skill_name": "Compliance",
+      "skill_category": "job_extracted",
+      "skill_type": "domain_or_other",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 2959,
+      "share_of_annotated_jobs_pct": 3.87
+    },
+    {
+      "skill_name": "Process Improvement",
+      "skill_category": "job_extracted",
+      "skill_type": "domain_or_other",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 2862,
+      "share_of_annotated_jobs_pct": 3.75
+    },
+    {
+      "skill_name": "Leadership",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 2838,
+      "share_of_annotated_jobs_pct": 3.72
+    },
+    {
+      "skill_name": "Regulatory Compliance",
+      "skill_category": "job_extracted",
+      "skill_type": "domain_or_other",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 2779,
+      "share_of_annotated_jobs_pct": 3.64
+    }
+  ],
+  "top_10_technical_skills": [
+    {
+      "skill_name": "Data Analysis",
+      "skill_category": "job_extracted",
+      "skill_type": "technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 4321,
+      "share_of_annotated_jobs_pct": 5.66
+    },
+    {
+      "skill_name": "Microsoft Office",
+      "skill_category": "job_extracted",
+      "skill_type": "technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 4188,
+      "share_of_annotated_jobs_pct": 5.48
+    },
+    {
+      "skill_name": "Microsoft Excel",
+      "skill_category": "software_technology",
+      "skill_type": "technical",
+      "in_onet": 1,
+      "is_hot_technology": 1,
+      "mention_count": 2717,
+      "share_of_annotated_jobs_pct": 3.56
+    },
+    {
+      "skill_name": "Python",
+      "skill_category": "software_technology",
+      "skill_type": "technical",
+      "in_onet": 1,
+      "is_hot_technology": 1,
+      "mention_count": 2304,
+      "share_of_annotated_jobs_pct": 3.02
+    },
+    {
+      "skill_name": "Data entry",
+      "skill_category": "job_extracted",
+      "skill_type": "technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 1887,
+      "share_of_annotated_jobs_pct": 2.47
+    },
+    {
+      "skill_name": "SQL",
+      "skill_category": "job_extracted",
+      "skill_type": "technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 1717,
+      "share_of_annotated_jobs_pct": 2.25
+    },
+    {
+      "skill_name": "CI/CD",
+      "skill_category": "job_extracted",
+      "skill_type": "technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 1040,
+      "share_of_annotated_jobs_pct": 1.36
+    },
+    {
+      "skill_name": "Agile",
+      "skill_category": "job_extracted",
+      "skill_type": "technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 882,
+      "share_of_annotated_jobs_pct": 1.16
+    },
+    {
+      "skill_name": "Microsoft Power BI",
+      "skill_category": "software_technology",
+      "skill_type": "technical",
+      "in_onet": 1,
+      "is_hot_technology": 1,
+      "mention_count": 857,
+      "share_of_annotated_jobs_pct": 1.12
+    },
+    {
+      "skill_name": "Automation",
+      "skill_category": "job_extracted",
+      "skill_type": "technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 839,
+      "share_of_annotated_jobs_pct": 1.1
+    }
+  ],
+  "top_10_non_technical_skills": [
+    {
+      "skill_name": "Customer Service",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 19302,
+      "share_of_annotated_jobs_pct": 25.28
+    },
+    {
+      "skill_name": "Communication",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 13363,
+      "share_of_annotated_jobs_pct": 17.5
+    },
+    {
+      "skill_name": "Team leadership",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 5987,
+      "share_of_annotated_jobs_pct": 7.84
+    },
+    {
+      "skill_name": "Team Collaboration",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 5796,
+      "share_of_annotated_jobs_pct": 7.59
+    },
+    {
+      "skill_name": "Teamwork",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 5314,
+      "share_of_annotated_jobs_pct": 6.96
+    },
+    {
+      "skill_name": "Problem Solving",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 5000,
+      "share_of_annotated_jobs_pct": 6.55
+    },
+    {
+      "skill_name": "Time Management",
+      "skill_category": "transferable_skill",
+      "skill_type": "non_technical",
+      "in_onet": 1,
+      "is_hot_technology": 0,
+      "mention_count": 3678,
+      "share_of_annotated_jobs_pct": 4.82
+    },
+    {
+      "skill_name": "Leadership",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 2838,
+      "share_of_annotated_jobs_pct": 3.72
+    },
+    {
+      "skill_name": "Stakeholder Management",
+      "skill_category": "job_extracted",
+      "skill_type": "non_technical",
+      "in_onet": 0,
+      "is_hot_technology": 0,
+      "mention_count": 2129,
+      "share_of_annotated_jobs_pct": 2.79
+    },
+    {
+      "skill_name": "Negotiation",
+      "skill_category": "transferable_skill",
+      "skill_type": "non_technical",
+      "in_onet": 1,
+      "is_hot_technology": 0,
+      "mention_count": 1798,
+      "share_of_annotated_jobs_pct": 2.35
+    }
+  ],
+  "top_10_skill_pairs": [
+    {
+      "skill_a": "Customer Service",
+      "skill_b": "Communication",
+      "cooccurrence_count": 5525
+    },
+    {
+      "skill_a": "Customer Service",
+      "skill_b": "Inventory Management",
+      "cooccurrence_count": 4467
+    },
+    {
+      "skill_a": "Communication",
+      "skill_b": "Problem Solving",
+      "cooccurrence_count": 3248
+    },
+    {
+      "skill_a": "Customer Service",
+      "skill_b": "Cash Handling",
+      "cooccurrence_count": 3031
+    },
+    {
+      "skill_a": "Communication",
+      "skill_b": "Teamwork",
+      "cooccurrence_count": 2957
+    },
+    {
+      "skill_a": "Customer Service",
+      "skill_b": "Problem Solving",
+      "cooccurrence_count": 2653
+    },
+    {
+      "skill_a": "Customer Service",
+      "skill_b": "Teamwork",
+      "cooccurrence_count": 2617
+    },
+    {
+      "skill_a": "Customer Service",
+      "skill_b": "Safety Compliance",
+      "cooccurrence_count": 2609
+    },
+    {
+      "skill_a": "Customer Service",
+      "skill_b": "Sales",
+      "cooccurrence_count": 2146
+    },
+    {
+      "skill_a": "Communication",
+      "skill_b": "Time Management",
+      "cooccurrence_count": 2072
+    }
+  ],
+  "top_10_onet_hot_tools": [
+    {
+      "skill_name": "Microsoft Excel",
+      "occupation_count": 859
+    },
+    {
+      "skill_name": "Microsoft Office software",
+      "occupation_count": 817
+    },
+    {
+      "skill_name": "Microsoft Word",
+      "occupation_count": 784
+    },
+    {
+      "skill_name": "Microsoft Outlook",
+      "occupation_count": 642
+    },
+    {
+      "skill_name": "Microsoft PowerPoint",
+      "occupation_count": 629
+    },
+    {
+      "skill_name": "Microsoft Access",
+      "occupation_count": 372
+    },
+    {
+      "skill_name": "SAP software",
+      "occupation_count": 283
+    },
+    {
+      "skill_name": "Microsoft Windows",
+      "occupation_count": 241
+    },
+    {
+      "skill_name": "Microsoft Project",
+      "occupation_count": 201
+    },
+    {
+      "skill_name": "Autodesk AutoCAD",
+      "occupation_count": 171
+    }
+  ],
+  "emerging_skills_feasibility": {
+    "feasible": false,
+    "months_with_skills": 65,
+    "dominant_month": "2026-06",
+    "dominant_month_share_pct": 89.67,
+    "reason": "Skill-annotated postings are concentrated in a single snapshot month (2026-06: 89.67% of dated skill postings; 15,597 dated out of 76,322 skill postings). Emerging-skill growth rates cannot be estimated reliably without longitudinal monthly snapshots."
+  },
+  "salary_coverage": {
+    "total_jobs": 406294,
+    "jobs_with_salary_fields": 137269,
+    "coverage_pct": 33.79,
+    "missing_salary_pct": 66.21,
+    "valid_annualized_records": 122269,
+    "excluded_records": 15000,
+    "exclusion_breakdown": {
+      "unknown_frequency": 12363,
+      "missing_currency": 2155,
+      "non_positive_amount": 475,
+      "inverted_range": 7
+    },
+    "valid_by_currency": {
+      "USD": 109732,
+      "EUR": 4679,
+      "CAD": 3795,
+      "GBP": 1927,
+      "INR": 834,
+      "JPY": 342,
+      "PLN": 298,
+      "AUD": 118,
+      "BRL": 76,
+      "RUB": 57,
+      "MXN": 54,
+      "PHP": 49,
+      "CHF": 30,
+      "RON": 26,
+      "SGD": 23
+    }
+  },
+  "salary_distributions": {
+    "USD": {
+      "currency": "USD",
+      "period": "annualized (original currency)",
+      "valid_before_outliers": 109732,
+      "outliers_excluded": 413,
+      "final_count": 109319,
+      "bounds_applied": [
+        1000.0,
+        1000000.0
+      ],
+      "stats": {
+        "sample_size": 109319,
+        "min": 1081.5,
+        "p10": 41600.0,
+        "p25": 65000.0,
+        "median": 124800.0,
+        "p75": 175000.0,
+        "p90": 220000.0,
+        "max": 1000000.0,
+        "mean": 129313.99,
+        "iqr": 110000.0
+      },
+      "source_frequency_mix": {
+        "year": 76190,
+        "hour": 32144,
+        "month": 838,
+        "week": 115,
+        "day": 32
+      }
+    },
+    "EUR": {
+      "currency": "EUR",
+      "period": "annualized (original currency)",
+      "valid_before_outliers": 4679,
+      "outliers_excluded": 25,
+      "final_count": 4654,
+      "bounds_applied": [
+        1000.0,
+        1000000.0
+      ],
+      "stats": {
+        "sample_size": 4654,
+        "min": 1250.0,
+        "p10": 21804.49,
+        "p25": 31200.0,
+        "median": 49800.0,
+        "p75": 68500.0,
+        "p90": 85644.0,
+        "max": 930000.0,
+        "mean": 54633.23,
+        "iqr": 37300.0
+      },
+      "source_frequency_mix": {
+        "year": 2757,
+        "month": 1607,
+        "hour": 289,
+        "day": 1
+      }
+    },
+    "INR": {
+      "currency": "INR",
+      "period": "annualized (original currency)",
+      "valid_before_outliers": 834,
+      "outliers_excluded": 19,
+      "final_count": 815,
+      "bounds_applied": [
+        30000.0,
+        50000000.0
+      ],
+      "stats": {
+        "sample_size": 815,
+        "min": 30000.0,
+        "p10": 262200.0,
+        "p25": 627500.0,
+        "median": 1500000.0,
+        "p75": 2600000.0,
+        "p90": 4000000.0,
+        "max": 42840000.0,
+        "mean": 2156058.73,
+        "iqr": 1972500.0
+      },
+      "source_frequency_mix": {
+        "year": 681,
+        "month": 130,
+        "hour": 4
+      }
+    }
+  },
+  "usd_highest_roles_n50": [
+    {
+      "job_role": "full-stack engineer 4",
+      "currency": "USD",
+      "sample_size": 182,
+      "p25_annual": 192050.0,
+      "median_annual": 211200.0,
+      "p75_annual": 211200.0,
+      "mean_annual": 206364.56,
+      "min_annual": 192050.0,
+      "max_annual": 230400.0
+    },
+    {
+      "job_role": "principal software engineer",
+      "currency": "USD",
+      "sample_size": 213,
+      "p25_annual": 171399.5,
+      "median_annual": 209137.5,
+      "p75_annual": 245000.0,
+      "mean_annual": 215632.64,
+      "min_annual": 108790.0,
+      "max_annual": 450000.0
+    },
+    {
+      "job_role": "software engineer 3",
+      "currency": "USD",
+      "sample_size": 52,
+      "p25_annual": 186870.0,
+      "median_annual": 207000.0,
+      "p75_annual": 231368.8,
+      "mean_annual": 200678.84,
+      "min_annual": 103846.0,
+      "max_annual": 335920.0
+    },
+    {
+      "job_role": "staff software engineer",
+      "currency": "USD",
+      "sample_size": 260,
+      "p25_annual": 179750.0,
+      "median_annual": 205250.0,
+      "p75_annual": 236900.0,
+      "mean_annual": 208663.12,
+      "min_annual": 84000.0,
+      "max_annual": 350000.0
+    },
+    {
+      "job_role": "applied ai engineer",
+      "currency": "USD",
+      "sample_size": 57,
+      "p25_annual": 160000.0,
+      "median_annual": 200000.0,
+      "p75_annual": 225000.0,
+      "mean_annual": 191687.09,
+      "min_annual": 92500.0,
+      "max_annual": 300000.0
+    }
+  ],
+  "usd_lowest_roles_n50": [
+    {
+      "job_role": "HP Retail Sales Representative",
+      "currency": "USD",
+      "sample_size": 67,
+      "p25_annual": 31200.0,
+      "median_annual": 31200.0,
+      "p75_annual": 31200.0,
+      "mean_annual": 31370.75,
+      "min_annual": 31200.0,
+      "max_annual": 36400.0
+    },
+    {
+      "job_role": "Team Member",
+      "currency": "USD",
+      "sample_size": 77,
+      "p25_annual": 31137.6,
+      "median_annual": 31720.0,
+      "p75_annual": 34840.0,
+      "mean_annual": 33600.37,
+      "min_annual": 27040.0,
+      "max_annual": 46748.0
+    },
+    {
+      "job_role": "Salesperson",
+      "currency": "USD",
+      "sample_size": 54,
+      "p25_annual": 32297.2,
+      "median_annual": 32541.6,
+      "p75_annual": 35516.0,
+      "mean_annual": 35908.55,
+      "min_annual": 26426.4,
+      "max_annual": 112500.0
+    },
+    {
+      "job_role": "Housekeeper",
+      "currency": "USD",
+      "sample_size": 91,
+      "p25_annual": 29120.0,
+      "median_annual": 33072.0,
+      "p75_annual": 38090.0,
+      "mean_annual": 34274.86,
+      "min_annual": 20800.0,
+      "max_annual": 62400.0
+    },
+    {
+      "job_role": "Cashier",
+      "currency": "USD",
+      "sample_size": 85,
+      "p25_annual": 31200.0,
+      "median_annual": 34840.0,
+      "p75_annual": 36920.0,
+      "mean_annual": 34398.06,
+      "min_annual": 20800.0,
+      "max_annual": 47892.0
+    }
+  ],
+  "usd_top_skills_by_median_n50": [
+    {
+      "skill_name": "Distributed systems",
+      "currency": "USD",
+      "sample_size": 119,
+      "p25_annual": 167100.0,
+      "median_annual": 195000.0,
+      "p75_annual": 236000.0,
+      "mean_annual": 202308.98,
+      "min_annual": 54500.0,
+      "max_annual": 372230.0
+    },
+    {
+      "skill_name": "Product Launch",
+      "currency": "USD",
+      "sample_size": 53,
+      "p25_annual": 189475.0,
+      "median_annual": 189475.0,
+      "p75_annual": 189475.0,
+      "mean_annual": 182652.11,
+      "min_annual": 60840.0,
+      "max_annual": 287000.0
+    },
+    {
+      "skill_name": "Market Profiling",
+      "currency": "USD",
+      "sample_size": 50,
+      "p25_annual": 189475.0,
+      "median_annual": 189475.0,
+      "p75_annual": 189475.0,
+      "mean_annual": 189475.0,
+      "min_annual": 189475.0,
+      "max_annual": 189475.0
+    },
+    {
+      "skill_name": "Go",
+      "currency": "USD",
+      "sample_size": 114,
+      "p25_annual": 155000.0,
+      "median_annual": 184250.0,
+      "p75_annual": 223175.0,
+      "mean_annual": 194125.35,
+      "min_annual": 68800.0,
+      "max_annual": 372230.0
+    },
+    {
+      "skill_name": "Data pipelines",
+      "currency": "USD",
+      "sample_size": 56,
+      "p25_annual": 131875.0,
+      "median_annual": 179500.0,
+      "p75_annual": 206250.0,
+      "mean_annual": 178511.12,
+      "min_annual": 56000.0,
+      "max_annual": 310000.0
+    },
+    {
+      "skill_name": "AI Integration",
+      "currency": "USD",
+      "sample_size": 75,
+      "p25_annual": 139675.0,
+      "median_annual": 175500.0,
+      "p75_annual": 212345.0,
+      "mean_annual": 181638.99,
+      "min_annual": 47400.0,
+      "max_annual": 380750.0
+    },
+    {
+      "skill_name": "Cross\u2011functional leadership",
+      "currency": "USD",
+      "sample_size": 237,
+      "p25_annual": 135000.0,
+      "median_annual": 175450.0,
+      "p75_annual": 211050.0,
+      "mean_annual": 180285.09,
+      "min_annual": 67025.0,
+      "max_annual": 371000.0
+    },
+    {
+      "skill_name": "Product Strategy",
+      "currency": "USD",
+      "sample_size": 88,
+      "p25_annual": 139856.25,
+      "median_annual": 175000.0,
+      "p75_annual": 215750.0,
+      "mean_annual": 183481.33,
+      "min_annual": 67025.0,
+      "max_annual": 345000.0
+    },
+    {
+      "skill_name": "TypeScript",
+      "currency": "USD",
+      "sample_size": 84,
+      "p25_annual": 139788.0,
+      "median_annual": 175000.0,
+      "p75_annual": 211275.0,
+      "mean_annual": 179957.9,
+      "min_annual": 55000.0,
+      "max_annual": 310000.0
+    },
+    {
+      "skill_name": "Systems Engineering",
+      "currency": "USD",
+      "sample_size": 67,
+      "p25_annual": 140300.0,
+      "median_annual": 173800.0,
+      "p75_annual": 192650.0,
+      "mean_annual": 171912.07,
+      "min_annual": 81212.5,
+      "max_annual": 317227.04
+    }
+  ],
+  "trend_feasibility": {
+    "overall_forecast_feasible": false,
+    "sources": {
+      "headcountlabs_subset": {
+        "total_postings": 300280,
+        "dated_postings": 300280,
+        "missing_date_pct": 0.0,
+        "distinct_months": 193,
+        "snapshot_period": "2026-10",
+        "dominant_month": "2026-09",
+        "dominant_month_share_pct": 28.42,
+        "forecast_eligible_rows": 0,
+        "trend_feasible": false,
+        "caveat": "Observed posting counts reflect a point-in-time snapshot, NOT longitudinal hiring volume or actual employment growth."
+      },
+      "multi_ats_job_postings": {
+        "total_postings": 106014,
+        "dated_postings": 19643,
+        "missing_date_pct": 81.47,
+        "distinct_months": 68,
+        "snapshot_period": "2026-06",
+        "dominant_month": "2026-06",
+        "dominant_month_share_pct": 90.83,
+        "forecast_eligible_rows": 0,
+        "trend_feasible": false,
+        "caveat": "Observed posting counts reflect a point-in-time snapshot, NOT longitudinal hiring volume or actual employment growth."
+      }
+    }
+  }
+}
